@@ -1,7 +1,13 @@
 const TOKEN_KEY = "auth_token";
 
 export const login = () => {
-  localStorage.setItem(TOKEN_KEY, "mock-token");
+  localStorage.setItem(
+    "auth_token",
+    JSON.stringify({
+      value: "mock-token",
+      expires: Date.now() + 60 * 60 * 1000,
+    })
+  );
 };
 
 export const logout = () => {
@@ -9,5 +15,6 @@ export const logout = () => {
 };
 
 export const isAuthenticated = () => {
-  return Boolean(localStorage.getItem(TOKEN_KEY));
+  const data = JSON.parse(localStorage.getItem("auth_token"));
+  return data && Date.now() < data.expires;
 };

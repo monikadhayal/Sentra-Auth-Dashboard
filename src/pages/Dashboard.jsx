@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { logout } from "../services/auth";
+import toast from "react-hot-toast";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -33,6 +34,7 @@ export default function Dashboard() {
   // Logout handler
   const handleLogout = () => {
     logout();
+    toast.success("Logged out successfully");
     navigate("/");
   };
 
