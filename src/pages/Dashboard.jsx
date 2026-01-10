@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import api from "../services/api";
 import { logout } from "../services/auth";
+import Avatar from "../components/Avatar";
 
 export default function Dashboard() {
   const [user, setUser] = useState(null);
@@ -35,13 +36,15 @@ export default function Dashboard() {
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-gray-500">Loading profile...</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-900">Loading profile...</div>
+    );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3">
-        <p className="text-sm text-red-600">{error}</p>
+      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-gray-100 dark:bg-gray-900">
+        <p className="text-sm text-red-500">{error}</p>
         <button onClick={fetchUser} className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-md">
           Retry
         </button>
@@ -50,27 +53,27 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-3xl mx-auto bg-white border rounded-lg p-6">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6">
+      <div className="max-w-3xl mx-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-sm">
         {/* Header */}
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-lg font-semibold text-gray-800">User Profile</h1>
-          <button onClick={handleLogout} className="text-sm text-indigo-600 hover:underline">
+          <h1 className="text-lg font-semibold text-gray-800 dark:text-gray-100">User Profile</h1>
+          <button onClick={handleLogout} className="text-sm text-indigo-400 hover:underline cursor-pointer">
             Logout
           </button>
         </div>
 
-        {/* Profile Section */}
+        {/* Profile */}
         <div className="flex items-center gap-4 mb-6">
           <Avatar name={user.name} />
           <div>
-            <h2 className="text-base font-medium text-gray-800">{user.name}</h2>
-            <p className="text-sm text-gray-500">@{user.username}</p>
-            <p className="text-sm text-gray-500">{user.email}</p>
+            <h2 className="text-base font-medium text-gray-800 dark:text-gray-100">{user.name}</h2>
+            <p className="text-sm text-gray-500 dark:text-gray-400">@{user.username}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{user.email}</p>
           </div>
         </div>
 
-        {/* Info Sections */}
+        {/* Sections */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
           <Section title="Contact">
             <Info label="Phone" value={user.phone} />
@@ -98,8 +101,8 @@ export default function Dashboard() {
 function Info({ label, value }) {
   return (
     <div>
-      <p className="text-gray-500">{label}</p>
-      <p className="text-gray-800">{value}</p>
+      <p className="text-gray-500 dark:text-gray-400">{label}</p>
+      <p className="text-gray-800 dark:text-gray-100">{value}</p>
     </div>
   );
 }
@@ -107,14 +110,8 @@ function Info({ label, value }) {
 function Section({ title, children }) {
   return (
     <div>
-      <h3 className="text-sm font-medium text-gray-600 mb-2">{title}</h3>
+      <h3 className="text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">{title}</h3>
       <div className="space-y-2">{children}</div>
     </div>
   );
-}
-
-function Avatar({ name }) {
-  const initial = name?.charAt(0).toUpperCase();
-
-  return <div className="h-12 w-12 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 font-medium">{initial}</div>;
 }
