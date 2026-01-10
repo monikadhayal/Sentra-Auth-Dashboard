@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import toast from "react-hot-toast";
 import { login } from "../services/auth";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
@@ -13,33 +13,51 @@ export default function Login() {
 
     if (email === "admin" && password === "admin") {
       login();
+      toast.success("Logged in successfully");
       navigate("/dashboard");
     } else {
-      setError("Invalid credentials. Use admin / admin");
+      toast.error("Invalid credentials");
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <form onSubmit={handleSubmit} className="bg-white p-6 rounded shadow w-80">
-        <h2 className="text-xl font-bold mb-4">Login</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="w-full max-w-sm bg-white border rounded-lg p-6">
+        <h1 className="text-2xl font-semibold text-gray-800 mb-1">Login</h1>
+        <p className="text-sm text-gray-500 mb-6">Use demo credentials to continue</p>
 
-        <div className="mb-2 text-sm bg-gray-50 p-2 rounded">
-          <p>
-            <b>Test Credentials</b>
-          </p>
-          <p>Email: admin</p>
-          <p>Password: admin</p>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm text-gray-600 mb-1">Username</label>
+            <input
+              type="text"
+              className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="admin"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm text-gray-600 mb-1">Password</label>
+            <input
+              type="password"
+              className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="admin"
+            />
+          </div>
+
+          <button type="submit" className="w-full bg-indigo-600 text-white rounded-md py-2 text-sm font-medium hover:bg-indigo-700 transition">
+            Login
+          </button>
+        </form>
+
+        <div className="mt-4 text-xs text-gray-500">
+          Demo credentials: <b>admin / admin</b>
         </div>
-
-        <input className="border w-full p-2 mb-2" placeholder="Email" onChange={(e) => setEmail(e.target.value)} />
-
-        <input className="border w-full p-2 mb-2" type="password" placeholder="Password" onChange={(e) => setPassword(e.target.value)} />
-
-        {error && <p className="text-red-500 text-sm">{error}</p>}
-
-        <button className="w-full bg-blue-600 text-white py-2 mt-2">Login</button>
-      </form>
+      </div>
     </div>
   );
 }
